@@ -28,6 +28,17 @@ export default function ProjectPage() {
   );
 }
 
+function ActionLink({ href, cursor, text }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer" data-cursor-label={cursor} className="group inline-flex font-mono text-xs uppercase tracking-[0.2em]">
+      <span className="brackets relative overflow-hidden px-8 py-4">
+        <span className="absolute inset-0 origin-left scale-x-0 bg-ink transition-transform duration-500 ease-expo group-hover:scale-x-100" />
+        <span className="relative transition-colors group-hover:text-paper">{text}</span>
+      </span>
+    </a>
+  );
+}
+
 function Detail({ project, index, next }) {
   const telemetry = [
     ["System ID", `SYS.${pad(index + 1)}`],
@@ -100,12 +111,10 @@ function Detail({ project, index, next }) {
             ))}
           </ul>
 
-          <a href={project.url} target="_blank" rel="noreferrer" data-cursor-label="GitHub" className="group mt-14 inline-flex font-mono text-xs uppercase tracking-[0.2em]">
-            <span className="brackets relative overflow-hidden px-8 py-4">
-              <span className="absolute inset-0 origin-left scale-x-0 bg-ink transition-transform duration-500 ease-expo group-hover:scale-x-100" />
-              <span className="relative transition-colors group-hover:text-paper">[ Access source ↗ ]</span>
-            </span>
-          </a>
+          <div className="mt-14 flex flex-wrap gap-4">
+            {project.live && <ActionLink href={project.live} cursor="Live" text="[ Open live site ↗ ]" />}
+            {project.url && <ActionLink href={project.url} cursor="GitHub" text="[ Access source ↗ ]" />}
+          </div>
         </div>
       </section>
 

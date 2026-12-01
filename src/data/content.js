@@ -23,6 +23,30 @@ export const categories = ["All", "AI & Data", "Mobile", "Software", "Knowledge 
 
 export const projects = [
   {
+    slug: "forest-watch-sl",
+    title: "Forest-Watch SL",
+    repo: "ForestWatch-SL",
+    category: "AI & Data",
+    year: "2026",
+    stack: ["Python", "PyTorch", "Google Earth Engine", "FastAPI", "React"],
+    art: "sphere",
+    accent: "#c8ff5e",
+    featured: true,
+    summary: "Satellite early warnings of forest degradation for four Sri Lankan forests, live on the web.",
+    description: [
+      "Forest-Watch SL watches Sinharaja, Wilpattu, Knuckles and Wasgamuwa for early signs of degradation. Each month it reads 24 months of Landsat, Sentinel-2 and Sentinel-1 radar imagery, with rainfall and soil moisture, from Google Earth Engine, and scores fixed sample places with a spatio-temporal transformer.",
+      "It separates drought from real damage, forecasts 12-month loss risk, and turns warnings into field visits whose findings are kept as ground truth. It runs on free services only: the website and API on Vercel, the scans on GitHub Actions, and all saved work in Supabase."
+    ],
+    highlights: [
+      "Monthly satellite scans of four protected forests",
+      "Transformer, GRU, random forest and pixel CNN compared",
+      "Climate attribution: drought vs. real damage",
+      "Serverless: Vercel + GitHub Actions + Supabase"
+    ],
+    live: "https://forest-watch-two.vercel.app/",
+    url: null // private repository: the live site is the link
+  },
+  {
     slug: "neuroaurum",
     title: "NeuroAurum",
     repo: "NeuroAurum",
