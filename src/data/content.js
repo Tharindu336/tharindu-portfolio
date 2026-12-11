@@ -67,20 +67,26 @@ export const projects = [
   {
     slug: "patientprep-sl",
     title: "PatientPrep SL",
-    repo: "PatientPrepSL",
+    repo: "Patient-prep-SL",
     category: "Mobile",
     year: "2026",
-    stack: ["TypeScript", "React Native", "Expo"],
+    stack: ["TypeScript", "React Native", "Expo", "Firebase", "Cloudflare Workers", "Groq AI"],
     art: "phone",
     accent: "#ff3d81",
     featured: true,
-    summary: "An AI-powered patient consulting guide for mobile.",
+    summary: "A privacy-first Android app that helps patients prepare for doctor visits, with an AI coach.",
     description: [
-      "PatientPrep SL is an AI-powered patient consulting app guide, built with TypeScript on Expo and React Native.",
-      "It is designed around helping patients prepare — readiness states and step-by-step checklist flows delivered through a mobile interface."
+      "PatientPrep SL helps patients in Sri Lanka walk into a consultation ready. They log symptoms, medicines, questions and the appointment itself, and the app turns it all into a one-page visit summary they can share with the doctor.",
+      "An AI coach in English, Sinhala or Tamil helps patients put their concerns into words and suggests questions to ask, and points to 1990 or 119 when something sounds urgent. Health records stay on the phone; only the account profile is stored in Firebase."
     ],
-    highlights: ["Expo + React Native app", "Patient readiness flows", "AI-assisted consulting guide"],
-    url: "https://github.com/Tharindu336/PatientPrepSL"
+    highlights: [
+      "Android app built with Expo and React Native",
+      "Symptom, medicine and question tracking with a visit summary",
+      "AI coach in English, Sinhala and Tamil",
+      "Health data kept on the device; signed-in access to the AI"
+    ],
+    apk: "https://expo.dev/artifacts/eas/2DdABr_RgIgc6Y0rg-3LliEn_0C6rMdICIMaeyfYdtg.apk",
+    url: "https://github.com/Tharindu336/Patient-prep-SL"
   },
   {
     slug: "health-diagnosis",

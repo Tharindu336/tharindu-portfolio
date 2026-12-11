@@ -113,6 +113,7 @@ function Detail({ project, index, next }) {
 
           <div className="mt-14 flex flex-wrap gap-4">
             {project.live && <ActionLink href={project.live} cursor="Live" text="[ Open live site ↗ ]" />}
+            {project.apk && <ActionLink href={project.apk} cursor="Download" text="[ Download Android APK ↓ ]" />}
             {project.url && <ActionLink href={project.url} cursor="GitHub" text="[ Access source ↗ ]" />}
           </div>
         </div>
