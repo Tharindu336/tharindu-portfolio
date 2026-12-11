@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { projects } from "./data/content.js";
+import { certifications } from "./data/certifications.js";
 import { ReadyContext, ease } from "./lib/hooks.js";
 import { sceneStore } from "./lib/sceneStore.js";
 import { SmoothScroll, scrollToTop, useLenis } from "./lib/smooth.jsx";
@@ -18,6 +19,8 @@ import Work from "./pages/Work.jsx";
 import ProjectPage from "./pages/Project.jsx";
 import About from "./pages/About.jsx";
 import Contact from "./pages/Contact.jsx";
+import Certifications from "./pages/Certifications.jsx";
+import CertificationPage from "./pages/Certification.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 /**
@@ -31,6 +34,10 @@ function sceneFor(rawPath) {
   if (path === "/work") return { page: { shape: "sphere", align: "right" }, theme };
   if (path === "/about") return { page: { shape: "helix", align: "right", tint: "#8b7bff" }, theme };
   if (path === "/contact") return { page: { shape: "torus", align: "center" }, theme };
+  if (path === "/certifications") return { page: { shape: "layers", align: "right", tint: "#c8ff5e" }, theme };
+  const cred = path.match(/^\/certifications\/([^/]+)$/);
+  const cert = cred && certifications.find((c) => c.slug === cred[1]);
+  if (cert) return { page: { shape: cert.art, align: "right", tint: cert.accent }, theme };
   const match = path.match(/^\/work\/([^/]+)$/);
   const project = match && projects.find((p) => p.slug === match[1]);
   if (project) return { page: { shape: project.art, align: "right", tint: project.accent }, theme };
@@ -180,6 +187,8 @@ function Shell() {
           <Route path="/" element={<Page><Home /></Page>} />
           <Route path="/work" element={<Page title="Work"><Work /></Page>} />
           <Route path="/work/:slug" element={<ProjectPage />} />
+          <Route path="/certifications" element={<Page title="Certifications"><Certifications /></Page>} />
+          <Route path="/certifications/:slug" element={<CertificationPage />} />
           <Route path="/about" element={<Page title="About"><About /></Page>} />
           <Route path="/contact" element={<Page title="Contact"><Contact /></Page>} />
           <Route path="*" element={<Page title="Signal lost"><NotFound /></Page>} />

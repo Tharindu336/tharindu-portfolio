@@ -12,6 +12,7 @@ import { HoverDecode } from "./Decode.jsx";
 export const NAV = [
   { to: "/", label: "Index" },
   { to: "/work", label: "Work" },
+  { to: "/certifications", label: "Certifications" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" }
 ];

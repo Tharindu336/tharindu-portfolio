@@ -6,14 +6,14 @@ import { ease, pad } from "../lib/hooks.js";
 import { SHAPE_LABELS, sceneStore } from "../lib/sceneStore.js";
 import { sound } from "../lib/sound.js";
 
-const PAGES = { index: "/", home: "/", work: "/work", about: "/about", contact: "/contact" };
+const PAGES = { index: "/", home: "/", work: "/work", certifications: "/certifications", certs: "/certifications", about: "/about", contact: "/contact" };
 const SHAPES = Object.keys(SHAPE_LABELS);
 
 const COMMANDS = {
   help: "List commands",
   ls: "List all systems (projects)",
   open: "open <slug|number> — open a system",
-  cd: "cd <index|work|about|contact> — go to a page",
+  cd: "cd <index|work|certs|about|contact> — go to a page",
   whoami: "Who is this?",
   skills: "Capabilities and modes",
   contact: "Ways to reach me",
@@ -100,7 +100,7 @@ export default function Terminal({ open, setOpen }) {
       }
       case "cd": {
         const to = PAGES[arg || "index"];
-        if (!to) print({ kind: "err", text: `cd: ${arg}: no such page (index, work, about, contact)` });
+        if (!to) print({ kind: "err", text: `cd: ${arg}: no such page (index, work, certs, about, contact)` });
         else {
           navigate(to);
           setOpen(false);
